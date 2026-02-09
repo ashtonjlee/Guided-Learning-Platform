@@ -1,0 +1,20 @@
+app/
+│
+├── app.py                     # Entry point (login + routing)
+├── config.py                  # Experimental conditions
+├── auth.py                    # Login + group matching
+├── logger.py                  # All logging utilities
+├── llm.py                     # ChatGPT / Gemini interface
+│
+├── data/
+│   ├── groups.csv             # student_id → group_id
+│   ├── logs/
+│   │   ├── interactions.csv
+│   │   ├── pre_quiz.csv
+│   │   ├── post_quiz.csv
+│
+├── pages/
+│   ├── 1_Pre_Quiz.py
+│   ├── 2_Learning.py
+│   ├── 3_Post_Quiz.py
+│   ├── 4_Admin_Dashboard.py
