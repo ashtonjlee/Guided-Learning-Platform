@@ -24,6 +24,8 @@ if "progress" not in st.session_state:
 if "hobby" not in st.session_state:
     st.session_state.hobby = None
 
+if "demographics_complete" not in st.session_state:
+    st.session_state.demographics_complete = False
 
 st.info(
     "This study records quiz responses and interactions with an AI system. "
@@ -65,3 +67,49 @@ if cfg["personalization"]:
     st.session_state.hobby = st.text_input(
         "Optional: Enter a hobby or interest"
     )
+
+# ---------- Demographics Collection ----------
+
+if not st.session_state.demographics_complete:
+
+    st.subheader("Additional Information")
+
+    with st.form("demographics_form"):
+
+        age = st.number_input(
+            "Age",
+            min_value=10,
+            max_value=100,
+            step=1
+        )
+
+        education = st.selectbox(
+            "Highest education background",
+            [
+                "High School",
+                "Some College",
+                "Associate's Degree",
+                "Bachelor's Degree",
+                "Master's Degree",
+                "Doctorate",
+                "Other"
+            ]
+        )
+
+        accommodations = st.text_area(
+            "Do you require any learning accommodations? (e.g., dyslexia, visual impairment, etc.)",
+            placeholder="Optional"
+        )
+
+        submitted = st.form_submit_button("Save and Continue")
+
+    if submitted:
+        st.session_state.student["age"] = age
+        st.session_state.student["education"] = education
+        st.session_state.student["accommodations"] = accommodations
+
+        st.session_state.demographics_complete = True
+        st.success("Information saved.")
+        st.rerun()
+
+    st.stop()
